@@ -248,6 +248,15 @@ Provide a brief reflection report in an `.md` file. Use these prompts as a start
 
 > Spec Kit is the focus of this lab. The game is the vehicle. Each commit should remain explainable and traceable to your spec.
 
+## Automated Tests
+
+After installing dependencies in each app, run `npm test` in `backend/` and in
+`frontend/`. The Vitest suites cover the in-memory room service and HTTP API,
+request schemas, frontend API client and state, and the scaffold's screen flows.
+The frontend tests use jsdom; they do not replace browser-based multiplayer
+verification. The current placeholder game behavior is tested as implemented,
+not as the future gameplay described above.
+
 ## Build Validation
 
 Run both builds before handing off changes:
