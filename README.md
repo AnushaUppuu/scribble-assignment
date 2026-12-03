@@ -73,7 +73,7 @@ The current branch is scaffold-only.
 
 Implemented today:
 
-- app shell and page routing
+- app shell and page routing, with a footer showing Scribble and the current year
 - branded landing page and cleaned starter UI
 - create room flow
 - join room by code flow

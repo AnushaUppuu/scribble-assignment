@@ -34,9 +34,27 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("application screens", () => {
+  it("shows the project name and current year in the footer across navigation", async () => {
+    vi.setSystemTime(new Date(2031, 5, 15));
+    act(() => root.render(<App />));
+    expect(container.querySelector("footer")?.textContent).toContain("Scribble · 2031");
+
+    const link = Array.from(container.querySelectorAll("a")).find((item) => item.textContent?.includes("Create Room"))!;
+    act(() => link.click());
+    expect(container.querySelector("footer")?.textContent).toContain("Scribble · 2031");
+
+    vi.mocked(fetch).mockResolvedValueOnce({ ok: true, json: async () => ({ participantId: "p1", room }) } as Response);
+    act(() => fill("Sketch captain", "Alice"));
+    await act(async () => { click("Create and Continue"); });
+    expect(container.querySelector("footer")?.textContent).toContain("Scribble · 2031");
+    act(() => click("Start Game"));
+    expect(container.querySelector("footer")?.textContent).toContain("Scribble · 2031");
+  });
+
   it("creates a room, displays a refresh error, and opens the game placeholder", async () => {
     vi.mocked(fetch).mockResolvedValueOnce({ ok: true, json: async () => ({ participantId: "p1", room }) } as Response)
       .mockResolvedValueOnce({ ok: false, json: async () => ({ message: "Offline" }) } as Response);
