@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 
 export function AppShell({ children }: PropsWithChildren) {
+  const now = new Date();
   return (
     <div className="app-shell">
       <header className="app-shell__header">
@@ -13,6 +14,9 @@ export function AppShell({ children }: PropsWithChildren) {
         </div>
       </header>
       <main className="app-shell__main">{children}</main>
+      <footer className="app-shell__footer">
+        <time dateTime={now.toISOString()}>{now.toLocaleDateString(undefined, { dateStyle: "long" })}</time>
+      </footer>
     </div>
   );
 }
