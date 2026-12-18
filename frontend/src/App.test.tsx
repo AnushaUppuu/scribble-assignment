@@ -61,6 +61,13 @@ describe("application screens", () => {
     expect(container.textContent).toContain("Lobby");
   });
 
+  it("shows a footer with the current date", () => {
+    const time = container.querySelector("footer time")!;
+    expect(time).not.toBeNull();
+    expect(time.getAttribute("datetime")!.slice(0, 10)).toBe(new Date().toISOString().slice(0, 10));
+    expect(time.textContent).toBe(new Date().toLocaleDateString(undefined, { dateStyle: "long" }));
+  });
+
   it("redirects a direct lobby visit without a session to the start page", async () => {
     act(() => root.unmount());
     window.history.replaceState({}, "", "/lobby");

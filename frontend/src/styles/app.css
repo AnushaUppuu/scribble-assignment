@@ -566,3 +566,10 @@ input {
     justify-content: stretch;
   }
 }
+
+.app-shell__footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
